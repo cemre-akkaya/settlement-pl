@@ -1,0 +1,30 @@
+# settlement_pl.example.yml — INVENTED IDENTIFIERS AND VALUES. Replace with
+# your own. No marketplace id, seller id, endpoint or freight rate is
+# hardcoded in the library source.
+marketplaces:
+  example-region-a:
+    marketplace_id: "EXAMPLEMKTID01"
+    region: "eu"
+    currency: "EUR"
+
+# extend the raw fee-type -> component map without a code change;
+# marketplaces add fee types unannounced
+components:
+  BrandNewFeeType2032: fulfilment_fee
+
+reconcile_tolerance_pct: 0.005     # 0.5%
+reconcile_tolerance_abs: 1.0       # or 1 currency unit, whichever is larger
+allocation_basis: none             # honest unallocated bucket by default
+
+freight:
+  mode: per_shipment_actual        # or per_kg_rate_card
+  dim_divisor: 5000
+  per_kg_rate_card:
+    - {max_kg: 5,   rate: 9.50}
+    - {max_kg: 20,  rate: 7.25}
+    - {max_kg: null, rate: 6.00}
+  surcharges: {fuel_pct: 0.12, remote_area: 4.00}
+  fallback_weights_kg:
+    default: 0.75
+    category: {supplements: 0.40, small_appliance: 2.10}
+  max_estimated_share_warn: 0.25
